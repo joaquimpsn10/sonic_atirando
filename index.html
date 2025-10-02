@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <meta charset="UTF-8">
+   <title>Sonic com Disparo</title>
+
+   <!-- Scripts -->
+   <script src="spritesheet.js"></script>
+   <script src="animacao.js"></script>
+   <script src="teclado.js"></script>
+   <script src="bola.js"></script>
+   <script src="sonic.js"></script>
+</head>
+<body>
+   <canvas id="canvas_sonic" width="500" height="500"></canvas>
+
+   <script>
+      var canvas = document.getElementById('canvas_sonic');
+      var context = canvas.getContext('2d');
+
+      var teclado = new Teclado(document);
+      var animacao = new Animacao(context);
+
+      var imgSonic = new Image();
+      imgSonic.src = 'spritesheet.png';
+
+      var sonic = new Sonic(context, teclado, imgSonic, animacao);
+      sonic.x = 100;
+      sonic.y = 200;
+
+      animacao.novoSprite(sonic);
+
+      teclado.disparou(ESPACO, function() {
+         sonic.atirar();
+      });
+
+      imgSonic.onload = function() {
+         animacao.ligar();
+      };
+   </script>
+</body>
+</html>
